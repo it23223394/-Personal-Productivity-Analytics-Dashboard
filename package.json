@@ -1,0 +1,26 @@
+{
+  "name": "personal-productivity-dashboard",
+  "version": "1.0.0",
+  "description": "Full-stack personal productivity analytics dashboard with React, Node.js, and PostgreSQL",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "node --watch api/index.js",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "node api/index.js",
+    "vercel-build": "npm run build:frontend"
+  },
+  "dependencies": {
+    "pg": "^8.11.3",
+    "simple-statistics": "^7.8.3"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}
