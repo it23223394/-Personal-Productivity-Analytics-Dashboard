@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import Plot from 'react-plotly.js';
-import axios from 'axios';
+import { getMovingAverageData } from '../lib/localDb';
 import './ProductivityChart.css';
 
-const ProductivityChart = ({ apiBase, refreshTrigger }) => {
+const ProductivityChart = ({ refreshTrigger }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -17,8 +17,8 @@ const ProductivityChart = ({ apiBase, refreshTrigger }) => {
     setLoading(true);
     setError('');
     try {
-      const response = await axios.get(`${apiBase}/api/analytics/moving-average?days=${days}`);
-      setData(response.data.data);
+      const response = await getMovingAverageData({ days });
+      setData(response);
     } catch (err) {
       setError('Failed to load chart data');
       console.error(err);

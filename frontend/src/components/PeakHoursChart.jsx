@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import Plot from 'react-plotly.js';
-import axios from 'axios';
+import { getPeakHoursData } from '../lib/localDb';
 import './PeakHoursChart.css';
 
-const PeakHoursChart = ({ apiBase, refreshTrigger }) => {
+const PeakHoursChart = ({ refreshTrigger }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -16,8 +16,8 @@ const PeakHoursChart = ({ apiBase, refreshTrigger }) => {
     setLoading(true);
     setError('');
     try {
-      const response = await axios.get(`${apiBase}/api/analytics/peak-hours?days=60`);
-      setData(response.data.data);
+      const response = await getPeakHoursData({ days: 60 });
+      setData(response);
     } catch (err) {
       setError('Failed to load peak hours data');
       console.error(err);
@@ -28,7 +28,7 @@ const PeakHoursChart = ({ apiBase, refreshTrigger }) => {
 
   if (loading) return <div className="peak-container"><p>Loading peak hours analysis...</p></div>;
   if (error) return <div className="peak-container error">{error}</div>;
-  if (!data || !data.hourly_breakdown || data.hourly_breakdown.length === 0) {
+  if (!data || data.total_time_blocks === 0) {
     return <div className="peak-container"><p>Not enough time-block data yet to analyze peak hours.</p></div>;
   }
 

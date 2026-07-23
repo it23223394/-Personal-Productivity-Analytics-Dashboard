@@ -1,0 +1,6 @@
+{
+  "appId": "com.sahaji.productivitydashboard",
+  "appName": "Productivity Dashboard",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

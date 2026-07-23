@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { saveLog } from '../lib/localDb';
 import './LogForm.css';
 
-const LogForm = ({ onSuccess, apiBase }) => {
+const LogForm = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
     date: new Date().toISOString().split('T')[0],
     total_hours: '',
@@ -61,7 +61,7 @@ const LogForm = ({ onSuccess, apiBase }) => {
         time_blocks: formData.time_blocks.filter(block => block.start_time && block.end_time)
       };
 
-      await axios.post(`${apiBase}/api/logs`, payload);
+      await saveLog(payload);
       
       setFormData({
         date: new Date().toISOString().split('T')[0],

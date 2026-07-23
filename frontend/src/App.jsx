@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import LogForm from './components/LogForm';
+import LogHistory from './components/LogHistory';
 import ProductivityChart from './components/ProductivityChart';
 import PeakHoursChart from './components/PeakHoursChart';
 import SummaryStats from './components/SummaryStats';
@@ -7,7 +8,6 @@ import './App.css';
 
 function App() {
   const [refreshTrigger, setRefreshTrigger] = useState(0);
-  const apiBase = process.env.REACT_APP_API_BASE || window.location.origin;
 
   const handleLogSuccess = useCallback(() => {
     setRefreshTrigger(prev => prev + 1);
@@ -25,25 +25,29 @@ function App() {
       <main className="app-main">
         <div className="container">
           <div className="section">
-            <SummaryStats apiBase={apiBase} refreshTrigger={refreshTrigger} />
+            <SummaryStats refreshTrigger={refreshTrigger} />
           </div>
 
           <div className="section">
-            <LogForm apiBase={apiBase} onSuccess={handleLogSuccess} />
+            <LogForm onSuccess={handleLogSuccess} />
           </div>
 
           <div className="section">
-            <ProductivityChart apiBase={apiBase} refreshTrigger={refreshTrigger} />
+            <LogHistory refreshTrigger={refreshTrigger} onDeleted={handleLogSuccess} />
           </div>
 
           <div className="section">
-            <PeakHoursChart apiBase={apiBase} refreshTrigger={refreshTrigger} />
+            <ProductivityChart refreshTrigger={refreshTrigger} />
+          </div>
+
+          <div className="section">
+            <PeakHoursChart refreshTrigger={refreshTrigger} />
           </div>
         </div>
       </main>
 
       <footer className="app-footer">
-        <p>Personal Productivity Analytics Dashboard &copy; 2026 | Built with React & Node.js</p>
+        <p>Personal Productivity Analytics Dashboard &copy; 2026 | Built with React & Capacitor</p>
       </footer>
     </div>
   );

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { getDailyLogs, getMonthlySummary, getWeeklySummary } from '../lib/localDb';
 import './SummaryStats.css';
 
-const SummaryStats = ({ apiBase, refreshTrigger }) => {
+const SummaryStats = ({ refreshTrigger }) => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -14,24 +14,22 @@ const SummaryStats = ({ apiBase, refreshTrigger }) => {
   const fetchStats = async () => {
     setLoading(true);
     try {
-      const dailyRes = await axios.get(`${apiBase}/api/logs/daily?limit=30`);
-      const weeklyRes = await axios.get(`${apiBase}/api/logs/weekly`);
-      const monthlyRes = await axios.get(`${apiBase}/api/logs/monthly`);
-
-      const dailyLogs = dailyRes.data.data || [];
-      const weeklyLogs = weeklyRes.data.data || [];
-      const monthlyLogs = monthlyRes.data.data || [];
+      const [dailyLogs, weeklyLogs, monthlyLogs] = await Promise.all([
+        getDailyLogs({ limit: 30 }),
+        getWeeklySummary(),
+        getMonthlySummary()
+      ]);
 
       const currentMonth = monthlyLogs[0];
       const currentWeek = weeklyLogs[0];
 
       setStats({
         totalLogs: dailyLogs.length,
-        currentMonthHours: currentMonth ? parseFloat(currentMonth.total_hours) : 0,
-        currentMonthAverage: currentMonth ? parseFloat(currentMonth.average_hours) : 0,
-        currentWeekHours: currentWeek ? parseFloat(currentWeek.total_hours) : 0,
-        currentWeekAverage: currentWeek ? parseFloat(currentWeek.average_hours) : 0,
-        lastDayHours: dailyLogs[0] ? parseFloat(dailyLogs[0].total_hours) : 0
+        currentMonthHours: currentMonth ? Number(currentMonth.total_hours) : 0,
+        currentMonthAverage: currentMonth ? Number(currentMonth.average_hours) : 0,
+        currentWeekHours: currentWeek ? Number(currentWeek.total_hours) : 0,
+        currentWeekAverage: currentWeek ? Number(currentWeek.average_hours) : 0,
+        lastDayHours: dailyLogs[0] ? Number(dailyLogs[0].total_hours) : 0
       });
     } catch (err) {
       setError('Failed to load statistics');

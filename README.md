@@ -7,30 +7,14 @@ A complete full-stack web application for tracking, analyzing, and visualizing p
 ### Data Input
 - Form to enter total productive hours per day
 - Optional hourly time blocks (e.g., 4–6 PM)
-- Productivity score assignment for each time block
-- Date-based productivity log storage
-
-### Database
 - PostgreSQL via Neon (serverless, free, Vercel-optimized)
 - Persistent storage with efficient querying
-- Automatic timestamps and data integrity
-
-### Analytics & Insights
-- **Weekly & Monthly Summaries** - Aggregate productivity across time periods
 - **3-Day & 7-Day Moving Averages** - Trend analysis using simple-statistics library
 - **Peak Productivity Detection** - Identifies optimal working hours from time blocks
-- **Hourly Breakdown** - Shows productivity score distribution across 24 hours
-
-### Dashboard
 - Clean, responsive React interface
 - Interactive Plotly charts with hover, zoom, and date range filtering
 - Moving average visualization overlaid on raw data
 - Peak hours heatmap showing optimal productivity windows
-- Real-time statistics cards (daily, weekly, monthly summaries)
-
-## 🏗️ Architecture
-
-### Frontend
 - **React 18** with Vite
 - **react-plotly.js** for interactive charts
 - **Axios** for API communication
@@ -38,17 +22,11 @@ A complete full-stack web application for tracking, analyzing, and visualizing p
 
 ### Backend
 - **Node.js + Express** running as Vercel Serverless Functions
-- API functions in `/api` folder (auto-deployed by Vercel)
 - CORS configured for same-domain deployment
 - Connection pooling for PostgreSQL
 
 ### Database
 - **PostgreSQL** via Neon serverless platform
-- Tables: `productivity_logs` and `time_blocks`
-- Indexes for fast queries
-- SSL-enabled connections
-
-### Deployment
 - **Vercel** for frontend and backend
 - Single platform for everything (no need for multiple services)
 - Automatic CI/CD from git
@@ -293,9 +271,9 @@ git push -u origin main
 If you need to call the API from a different domain:
 
 1. In Vercel Project Settings → Environment Variables
-2. Add `REACT_APP_API_BASE` with your full domain:
+2. Add `VITE_API_BASE` with your full domain:
    ```
-   REACT_APP_API_BASE=https://your-project-name.vercel.app
+  VITE_API_BASE=https://your-project-name.vercel.app
    ```
 3. Redeploy the project
 
